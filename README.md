@@ -32,7 +32,11 @@ Instead of using a camera or PIR motion sensor, **Fresnel Guard** detects people
    - Sends **`Ctrl + 1`** over **Bluetooth LE** to Windows 11 to instantly switch your active browser tab.
 5. **Resetting to Ready:** Once the path clears and the signal recovers past the hysteresis buffer, the status returns to `CLEAR`—preventing rapid false triggers.
 
-![Serial Plotter Graph](media/rssi_plot.png)
+
+<p align = "center">
+   <img src = "media/rssi_plot.png" width = "50%" alt = "Serial Plotter Graph" />
+</p>
+<!-- ![Serial Plotter Graph](media/rssi_plot.png) -->
 
 ## Hardware Used
 - ESP32 DevKit (Receiver)
