@@ -6,9 +6,11 @@
 
 A DIY, camera-free motion/crossing detector built with an **ESP32** and a **NodeMCU (ESP8266)**. It detects when someone crosses between the two boards using Wi-Fi signal strength (**RSSI**), logs timestamps to an onboard **EEPROM**, shows live status on a **16×2 LCD**, and acts as a wireless **Bluetooth (BLE) keyboard** to switch browser tabs (`Ctrl + 1`) on Windows 11.
 
-<!-- Uncomment after uploading media:
-![Hardware Setup](media/setup_photo.jpg)
--->
+<p align = "center">
+   <!-- <img src = "media/setup_photo1.jpg" width = "48%" alt = "Hardware Setup 1" /> -->
+   <img src = "media/setup_photo2.jpg" width = "100%" alt = "Hardware Setup 2" />
+</p>
+
 
 ## Features
 - **Wi-Fi Crossing Detection:** NodeMCU broadcasts a `FresnelTX` Wi-Fi network; ESP32 tracks signal drops (smoothed to avoid false alarms).
@@ -24,6 +26,9 @@ A DIY, camera-free motion/crossing detector built with an **ESP32** and a **Node
 - HW-084 DS3231 RTC module with `AT24C32` EEPROM (`0x57`)
 - Active buzzer + tactile push button
 - Steady 5V supply (USB or 5V power bank)
+
+![Wiring Diagram](media/wiring_diagram.png)
+[View interactive circuit on Cirkit Designer](https://app.cirkitdesigner.com/project/2e8148c3-20d8-4cbd-8bfd-0cd3d7611a5a)
 
 ## Wiring (ESP32 Receiver)
 
@@ -49,7 +54,7 @@ Make sure you use a **USB data cable**, then install:
 ### 2. Board Packages (Arduino IDE)
 Go to **File → Preferences → Additional boards manager URLs** and paste:
 ```text
-[https://arduino.esp8266.com/stable/package_esp8266com_index.json,https://espressif.github.io/arduino-esp32/package_esp32_index.json](https://arduino.esp8266.com/stable/package_esp8266com_index.json,https://espressif.github.io/arduino-esp32/package_esp32_index.json)
+http://arduino.esp8266.com/stable/package_esp8266com_index.json
 ```
 Then open **Tools → Board → Boards Manager**:
 - Install **`esp8266`** → select **NodeMCU 1.0 (ESP-12E Module)**.
