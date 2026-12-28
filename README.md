@@ -7,8 +7,8 @@
 A DIY, camera-free motion/crossing detector built with an **ESP32** and a **NodeMCU (ESP8266)**. It detects when someone crosses between the two boards using Wi-Fi signal strength (**RSSI**), logs timestamps to an onboard **EEPROM**, shows live status on a **16×2 LCD**, and acts as a wireless **Bluetooth (BLE) keyboard** to switch browser tabs (`Ctrl + 1`) on Windows 11.
 
 <p align = "center">
-   <!-- <img src = "media/setup_photo1.jpg" width = "48%" alt = "Hardware Setup 1" /> -->
-   <img src = "media/setup_photo2.jpg" width = "100%" alt = "Hardware Setup 2" />
+   <img src = "media/setup_photo1.jpg" width = "48%" alt = "Hardware Setup 1" />
+   <img src = "media/setup_photo2.jpg" width = "48%" alt = "Hardware Setup 2" />
 </p>
 
 
