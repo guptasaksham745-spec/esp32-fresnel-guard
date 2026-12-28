@@ -19,6 +19,21 @@ A DIY, camera-free motion/crossing detector built with an **ESP32** and a **Node
 - **Recalibration Button:** Press the button on `GPIO 18` to re-baseline the signal without rebooting or dropping Bluetooth.
 - **Local Alerts:** 16×2 I²C LCD readout, active buzzer beep, and onboard blue LED.
 
+## How It Works
+
+Instead of using a camera or PIR motion sensor, **Fresnel Guard** detects people using changes in the Wi-Fi signal between the two boards:
+
+1. **Continuous Wi-Fi Signal (Transmitter):** The **NodeMCU (ESP8266)** creates a local Wi-Fi network (`FresnelTX`) and continuously sends UDP packets across the room.
+2. **Baseline Calibration (Receiver):** When the **ESP32** boots up (or when you press the recalibration button on `GPIO 18`), it measures the empty-path signal strength (**RSSI**) for 4 seconds to save a baseline.
+3. **Smoothing & Drop Detection:** As the ESP32 monitors the live signal, it smooths out random noise using a moving average. When someone walks between the two boards, their body absorbs and scatters the Wi-Fi signal—causing a noticeable **RSSI drop** below the baseline.
+4. **Crossing Alerts & Logging:** As soon as the drop crosses the threshold, the ESP32:
+   - Updates the **16×2 LCD** to `CROSSING!`, beeps the buzzer (`GPIO 19`), and lights the onboard blue LED (`GPIO 2`).
+   - Saves the current Unix timestamp from the **DS3231 RTC** into the onboard **`AT24C32` EEPROM** (holds up to 60 crossings even after power loss).
+   - Sends **`Ctrl + 1`** over **Bluetooth LE** to Windows 11 to instantly switch your active browser tab.
+5. **Resetting to Ready:** Once the path clears and the signal recovers past the hysteresis buffer, the status returns to `CLEAR`—preventing rapid false triggers.
+
+![Serial Plotter Graph](media/rssi_plot.png)
+
 ## Hardware Used
 - ESP32 DevKit (Receiver)
 - NodeMCU V3 / ESP8266 (Transmitter)
