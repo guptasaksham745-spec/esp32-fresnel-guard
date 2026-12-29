@@ -38,6 +38,12 @@ Instead of using a camera or PIR motion sensor, **Fresnel Guard** detects people
 </p>
 <!-- ![Serial Plotter Graph](media/rssi_plot.png) -->
 
+
+
+https://github.com/user-attachments/assets/9390ded6-af82-4f73-8724-946d01717561
+
+
+
 ## Hardware Used
 - ESP32 DevKit (Receiver)
 - NodeMCU V3 / ESP8266 (Transmitter)
